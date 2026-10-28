@@ -1,0 +1,938 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[english]{babel}
+\usepackage{tikz}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\title{\textbf{Chapter One: The Central Force Problem}}
+\author{Harry Pollard \\ \small Transcribed from \textit{Mathematical Introduction to Celestial Mechanics} (1966)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Formulation of the Problem}
+
+Celestial mechanics begins with the central force problem: to describe the motion of a particle of mass $m$ which is attracted to a fixed center $O$ by a force $m f(r)$ which is proportional to the mass and depends only on the distance $r$ between the particle and $O$. The function $f$ will be called a \textit{law of attraction}. It is assumed to be continuous for $0 < r < \infty$.
+
+Mathematically, the problem is easy to formulate. Indicate the position of the mass by the vector $\mathbf{r}$ directed from $O$. According to Newton's second law, the motion of the particle is governed by the equation
+\[
+m\ddot{\mathbf{r}} = -m f(r) r^{-1} \mathbf{r},
+\]
+where $r^{-1} \mathbf{r}$ is a unit vector directed to the position of the particle. If $\mathbf{v}$ denotes the velocity vector $\dot{\mathbf{r}}$, the equation can be written as the pair
+\begin{equation}
+\dot{\mathbf{r}} = \mathbf{v}, \quad \dot{\mathbf{v}} = -f(r) r^{-1} \mathbf{r}.
+\end{equation}
+
+Observe that the value of $m$ is irrelevant to the equations of motion. The problem is now this: to study the properties of pairs of vector-valued functions $\mathbf{r}(t)$, $\mathbf{v}(t)$ which simultaneously satisfy the Eqs. (1) over an interval of time.
+
+The special case when the law of attraction is Newton's law of gravitation is the most important. In this case $f(r) = \mu r^{-2}$, where $\mu$ is a positive constant depending only on the units chosen and on the particular source of attraction. The Eqs. (1) become
+\begin{equation}
+\dot{\mathbf{r}} = \mathbf{v}, \quad \dot{\mathbf{v}} = -\mu r^{-3} \mathbf{r}.
+\end{equation}
+
+\section{The Conservation of Angular Momentum: Kepler's Second Law}
+
+Let us now assume that (1) is satisfied for some interval of time by the pair of functions $\mathbf{r}(t)$, $\mathbf{v}(t)$ which we write simply as $\mathbf{r}, \mathbf{v}$. From the second equation of the pair we conclude that
+\[
+\mathbf{r} \times \dot{\mathbf{v}} = -f(r) r^{-1} (\mathbf{r} \times \mathbf{r}) = \mathbf{0},
+\]
+since the cross-product of a vector with itself is zero. Therefore, the derivative of the vector $\mathbf{r} \times \mathbf{v}$, which is $\mathbf{r} \times \dot{\mathbf{v}} + \mathbf{v} \times \mathbf{v}$, vanishes identically. Hence,
+\begin{equation}
+\mathbf{r} \times \mathbf{v} = \mathbf{c},
+\end{equation}
+where $\mathbf{c}$ is a constant vector. The vector $m\mathbf{c}$ is called the moment of momentum and its length $mc$ the angular momentum of the particle. We ignore these refinements and refer to either $\mathbf{c}$ or $c$ as the angular momentum. The assertion (3) is known as the \textit{conservation of angular momentum}.
+
+An important consequence of the principle can be deduced immediately. According to (3) we have $\mathbf{c} \cdot \mathbf{r} = 0$. If $\mathbf{c} \neq \mathbf{0}$, this means that $\mathbf{r}$ is always perpendicular to the fixed vector $\mathbf{c}$. Consequently, if $\mathbf{c} \neq \mathbf{0}$, all the motion takes place in a fixed plane through the origin perpendicular to $\mathbf{c}$.
+
+If $\mathbf{c} = \mathbf{0}$, a little more subtlety is needed. Let $\mathbf{u}$ be a differentiable vector function of time and $u$ its length. Since $u^2 = \mathbf{u} \cdot \mathbf{u}$, it follows that $u\dot{u} = \mathbf{u} \cdot \dot{\mathbf{u}}$. Therefore, if $u \neq 0$, we have
+\[
+\frac{d}{dt}\frac{\mathbf{u}}{u} = \frac{u\dot{\mathbf{u}} - \dot{u}\mathbf{u}}{u^2} = \frac{(\mathbf{u} \cdot \mathbf{u})\dot{\mathbf{u}} - (\mathbf{u} \cdot \dot{\mathbf{u}})\mathbf{u}}{u^3},
+\]
+or
+\begin{equation}
+\frac{d}{dt}\frac{\mathbf{u}}{u} = \frac{(\mathbf{u} \times \dot{\mathbf{u}}) \times \mathbf{u}}{u^3},
+\end{equation}
+according to the vector formula $(\mathbf{a} \times \mathbf{b}) \times \mathbf{c} = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{b} \cdot \mathbf{c})\mathbf{a}$.
+
+As an application of (4), let $\mathbf{u} = \mathbf{r}$. Then (4) becomes
+\begin{equation}
+\frac{d}{dt}\frac{\mathbf{r}}{r} = \frac{(\mathbf{r} \times \mathbf{v}) \times \mathbf{r}}{r^3} = \frac{\mathbf{c} \times \mathbf{r}}{r^3},
+\end{equation}
+by (3). Therefore, if $\mathbf{c} = \mathbf{0}$, the vector $\mathbf{r}/r$ is a constant, and the motion takes place along a fixed straight line through the origin.
+
+In case $\mathbf{c} \neq \mathbf{0}$, another important consequence can be deduced from (3). Introduce into the plane of motion a polar coordinate system centered at $O$ and forming a right-handed system with the vector $\mathbf{c}$. Then $\mathbf{r} = [r \cos \theta, r \sin \theta, 0]$ and $\mathbf{c} = [0, 0, c]$. A simple computation shows that (3) yields $r^2 \dot{\theta} = c$. According to the calculus, the rate at which area is swept out by a radius vector from $O$ is just $\frac{1}{2} r^2 \dot{\theta}$. Therefore the particle sweeps out area at the constant rate $c/2$. This fact is \textit{Kepler's second law}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, scale=1.2]
+    % Origem
+    \coordinate (O) at (0, 0);
+
+    % Eixos do sistema de coordenadas
+    % Eixo c (vertical / z)
+    \draw (O) -- (0, 3.5) node[above] {$\mathbf{c}$};
+    
+    % Eixo y (horizontal para a direita)
+    \draw (O) -- (3.2, 0) node[right] {$y$};
+    
+    % Eixo x (inclinado para baixo e à esquerda)
+    \draw (O) -- (-2.2, -2.2) node[below left] {$x$};
+
+    % Vetor r no plano xy
+    % Ângulo do eixo x = -135°, ângulo do vetor r = -35°
+    \path (O) +(-35:3.2) coordinate (P);
+    \draw[->, thick] (O) -- (P) node[midway, above right] {$\mathbf{r}$} node[right] {$(r, \theta)$};
+
+    % Rótulo da Origem O
+    \node[above left] at (O) {$O$};
+
+    % Arco para o ângulo theta (do eixo x para o vetor r)
+    \draw[->] (-135:1.6) arc (-135:-35:1.6);
+    \node at (-85:1.2) {$\theta$};
+
+  \end{tikzpicture}
+\end{figure}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Set up the equations of motion of a particle moving subject to two distinct centers of attraction, each with its own law of attraction.
+    \item Suppose that a particle subject to attraction by a fixed center starts from rest, i.e., that at some instant $t=0$ we have $\mathbf{v}=0$. Then by (3) $\mathbf{c}=0$ and the motion is linear. Suppose, moreover, that $f(r)$ is positive for $0 < r < \infty$. Prove that the particle must collide with the center of force in a finite length of time $t_0$.
+    \item In the preceding problem, can you tell where the particle will be at each instant of time between $0$ and $t_0$? First try the case $f(r) = \mu r^{-3}$ (inverse cube law), then $f(r) = \mu r^{-2}$ (inverse square law).
+\end{enumerate}
+
+\section{The Conservation of Energy}
+
+So far we have found a vector $\mathbf{c}$ which remains constant throughout a particular motion. There is another constant of the motion which is of major importance, this time a scalar quantity called the \textit{energy}. To find it, start with the second of Eqs. (1) and take the dot product of each side with $\mathbf{v}$. We obtain
+\[
+\dot{\mathbf{v}} \cdot \mathbf{v} = -f(r) r^{-1} (\mathbf{r} \cdot \mathbf{v}) = -f(r) r^{-1} r \dot{r} = -f(r) \frac{dr}{dt}.
+\]
+Integration of both sides yields
+\begin{equation}
+\frac{1}{2} v^2 = f_1(r) + h,
+\end{equation}
+where $f_1(r)$ is a function whose derivative is $-f(r)$ and $h$ is a constant. The function $f_1(r)$ is determined conventionally this way:
+\[
+f_1(r) = \int_r^a f(x) \, dx,
+\]
+where (i) $a$ is chosen as $+\infty$ if the integral converges; (ii) $a$ is chosen to be $0$ if the first choice leads to a divergent integral but the second does not; (iii) $a$ is chosen to be $1$ if the first two choices fail. Thus, if $f(r)$ is of the form $f(r) = \mu r^{-p}$, then $a=\infty$ if $p>1$; $a=0$ if $p<1$; $a=1$ if $p=1$.
+
+The most important case is that of Newton:
+\[
+f(r) = \mu r^{-2}, \quad f_1(r) = \mu r^{-1}.
+\]
+With the above convention the function $-m f_1(r)$ is known as the \textit{potential energy} and is denoted by the symbol $-U$. The quantity $T = m v^2 / 2$ is called the \textit{kinetic energy}, and $h_1 = mh$ the \textit{energy}. The statement (6) becomes
+\begin{equation}
+T = U + h_1,
+\end{equation}
+and is known as the principle of conservation of energy.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Show that if $f(r) = \mu r^{-p}$, where $p>1$, then a particle moving with negative energy cannot move indefinitely far from $O$.
+    \item Show that if $f(r) = \mu r^{-p}$, then $f_1(r) = \mu (p-1)^{-1} r^{1-p}$ if $p \neq 1$ and $f_1(r) = \mu \log \frac{1}{r}$ if $p=1$.
+    \item[*] Let $\mathbf{a}=\mathbf{r}, \mathbf{b}=\mathbf{v}$ in the standard vector formula $(\mathbf{a} \cdot \mathbf{b})^2 + (\mathbf{a} \times \mathbf{b})^2 = a^2 b^2$. Conclude that
+    \[
+    v^2 = \dot{r}^2 + c^2 r^{-2}.
+    \]
+    What is the physical meaning of the components $\dot{r}$ and $c/r$ of $\mathbf{v}$? Show that the law of conservation of energy can be written
+    \[
+    r^2 \dot{r}^2 + c^2 = 2 r^2 [f_1(r) + h].
+    \]
+\end{enumerate}
+
+\section{The Inverse Square Law: Kepler's First Law}
+
+In this section we shall assume that the particle is moving according to Newton's law of gravitation. The governing equations are then (2), which we repeat here for convenience as
+\begin{equation}
+\dot{\mathbf{r}} = \mathbf{v}, \quad \dot{\mathbf{v}} = -\mu r^{-3} \mathbf{r}.
+\end{equation}
+
+It turns out that, in addition to the vector $\mathbf{c}$, there is another important vector which remains constant throughout the motion. It does not have a name in astronomical literature. We shall call it the \textit{eccentric axis} and denote it by the symbol $\mathbf{e}$. To derive it, start with the formula (5) and multiply both sides by $-\mu$. Then
+\[
+-\mu \frac{d}{dt}\frac{\mathbf{r}}{r} = \mathbf{c} \times (-\mu r^{-3} \mathbf{r}).
+\]
+According to the second of Eqs. (8), this becomes
+\[
+\mu \frac{d}{dt}\frac{\mathbf{r}}{r} = \dot{\mathbf{v}} \times \mathbf{c}.
+\]
+Integration of both sides yields
+\begin{equation}
+\mu \left(\mathbf{e} + \frac{\mathbf{r}}{r}\right) = \mathbf{v} \times \mathbf{c},
+\end{equation}
+where $\mathbf{e}$ is a constant of integration.
+
+Since $\mathbf{r} \cdot \mathbf{c} = 0$, it follows that $\mathbf{e} \cdot \mathbf{c} = 0$. Hence, if $\mathbf{c} \neq \mathbf{0}$, the vectors $\mathbf{e}$ and $\mathbf{c}$ are perpendicular, so that $\mathbf{e}$ lies in the plane of motion. If $\mathbf{c} = \mathbf{0}$, $\mathbf{r}/r = -\mathbf{e}$ so that $\mathbf{e}$ lies along the line of motion; in this case the length $e$ of $\mathbf{e}$ is always $1$.
+
+We shall now find the interpretation of $\mathbf{e}$ when $\mathbf{c} \neq \mathbf{0}$. Take the dot product of both sides of (9) with $\mathbf{r}$. Then
+\[
+\mu (\mathbf{e} \cdot \mathbf{r} + r) = \mathbf{r} \cdot \mathbf{v} \times \mathbf{c} = \mathbf{r} \times \mathbf{v} \cdot \mathbf{c} = \mathbf{c} \cdot \mathbf{c}.
+\]
+Consequently,
+\begin{equation}
+\mathbf{e} \cdot \mathbf{r} + r = c^2 / \mu.
+\end{equation}
+
+There are two cases. If $e=0$, then $r=c^2/\mu$, a constant. Therefore the motion is circular. Moreover, according to the formula $r^2 v^2 = r^2 \dot{r}^2 + c^2$ of Ex. 3.3, it follows that $rv=c$, $v=\mu/c$ so that the particle moves with constant speed. By the law of conservation of energy, $v^2/2 = \mu/r + h$. Therefore $h = -\mu^2/2c^2$, a negative number. Observe finally that $2T = U$.
+
+Suppose now that $e \neq 0$. Introduce the vector $\mathbf{e}$ into the plane of motion. The fixed angle from the $x$-axis to $\mathbf{e}$ will be denoted by $\omega$. If $(r, \theta)$ represents a position $Q$ of the particle, the angle $\theta - \omega$ will be denoted by $f$. The same position of the particle can then be represented as $(r, f)$ if $\mathbf{e}$ is used as the axis of coordinates. It follows that $\mathbf{e} \cdot \mathbf{r} = e r \cos f$ and Eq. (10) becomes
+\begin{equation}
+r = \frac{c^2 / \mu}{1 + e \cos f}.
+\end{equation}
+
+Equation (11), which can also be written $r = e\left(\frac{c^2}{\mu e} - r \cos f\right)$, simply says that the distance of the particle at $Q$ from $O$ is $e$ times its distance from a line $L$ drawn at distance $c^2/\mu e$ from $O$. Consequently the particle moves on a conic section of eccentricity $e$ with one focus at $O$. This is \textit{Kepler's first law}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, scale=1.1]
+    % Origem O
+    \coordinate (O) at (0, 0);
+
+    % Eixos coordenados X e Y
+    \draw[->] (-1.5, 0) -- (4.5, 0) node[right] {$x$};
+    \draw[->] (0, -1.5) -- (0, 3.5) node[above] {$y$};
+    \node[below left] at (O) {$O$};
+
+    % Vetor excentricidade / eixo e (direção do pericentro)
+    % Ângulo omega = 25 graus
+    \coordinate (E) at (3.2, 1.49);
+    \draw[->, thick] (O) -- (E) node[above right] {$\mathbf{e}$};
+
+    % Ponto de pericentro P na órbita
+    \coordinate (P) at (4, 3);
+    \fill (P) circle (2pt) node[right] {$P$};
+
+    % Ponto Q(r, theta) na órbita
+    % Ângulo theta = 60 graus, distância r correspondente na cônica
+    \coordinate (Q) at (1.6, 2.73);
+    \draw[->, thick] (O) -- (Q) node[above ] {$Q(r, \theta)$} node[midway, left] {$\mathbf{r}$};
+
+    % Órbita (curva cônica - parábola/elipse aberta abrindo para a esquerda)
+    % Desenhada com curva paramétrica ou Bézier suave simulando a cônica da figura
+    \draw (-1,1.05) ..controls(3.49,4.68) and (7,3.4) .. (0.81,-0.91);
+    % Linha diretriz L no canto superior direito
+    \draw[dashed, thick] (4.0, 4.2) -- (5.2, 2.5) node[below] {$L$};
+
+    % Arcos dos ângulos
+    % Ângulo omega (do eixo x até o vetor e)
+    \draw (1.2, 0) arc (0:25:1.2);
+    \node at (1.5, 0.35) {$\omega$};
+
+    % Ângulo theta (do eixo x até o vetor r)
+    \draw (2.2, 0) arc (0:60:2.2);
+    \node at (2.05, 1.2) {$\theta$};
+
+    % Ângulo f (entre o vetor e e o vetor r)
+    % O vetor e está a 25°, o vetor r está a 60° -> f = 35°
+    \begin{scope}[shift={(0,0)}, rotate=25]
+      \draw[->] (1.5, 0) arc (0:35:1.5);
+      \node at (1.7, 0.5) {$f$};
+    \end{scope}
+
+  \end{tikzpicture}
+  \caption{}
+\end{figure}
+
+As (11) shows, the value of $r$ is smallest when $f=0$, since $e>0$. Therefore the vector $\mathbf{e}$ is of length equal to the eccentricity and points to the position $P$ at which the particle is closest to the focus.
+
+The position $P$ is called the \textit{pericenter}, the angle $f$ the \textit{true anomaly}. Various names are given to the pericenter, according to the source of attraction at $O$. If the source is the sun, $P$ is called perihelion; if the earth, perigee; if a star, periastron. The angle $\omega$ is the longitude of pericenter.
+
+The word \textit{orbit} will be used to describe the set of positions occupied by the particle without any indication of the time at which a particular position is occupied. From the theory of conics it follows that if $0 < e < 1$ the orbit falls on an ellipse; if $e = 1$, on a parabola; and if $e > 1$, on a branch of a hyperbola convex to the focus.
+
+Since $r^2 \dot{\theta} = c$ and $\dot{\theta} = \dot{f}$, it follows that $\dot{f} > 0$, so that the orbit is traced out in the direction of increasing $f$.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item[*] Show that if $0 < e < 1$ or $e > 1$ the semi-major axis of the corresponding conic has length $a$ given by the formula
+    \[
+    \mu a |e^2 - 1| = c^2.
+    \]
+    \item Use (9) to obtain the formula
+    \[
+    \mu \mathbf{e} = \left(v^2 - \frac{\mu}{r}\right)\mathbf{r} - (\mathbf{r} \cdot \mathbf{v})\mathbf{v}.
+    \]
+\end{enumerate}
+
+\section{Relations Among the Constants}
+
+Consider the basic equations (1) with the additional assumption that $f$ has a continuous derivative. It follows that there is a unique solution satisfying six prescribed values of $x, y, z, \alpha, \beta, \gamma$ at $t=0$. In vector form this says that the system (1) has a unique solution $\mathbf{r}(t), \mathbf{v}(t)$ taking on prescribed values $\mathbf{r}_0, \mathbf{v}_0$ at time $t=0$.
+
+In the special case $f(r) = \mu r^{-2}$ we have found that each of the quantities $\mathbf{c}, \mathbf{e}, h$ remains constant during the motion and is therefore determined by its value at $t=0$:
+\[
+\mathbf{c} = \mathbf{r}_0 \times \mathbf{v}_0, \quad \mathbf{e} = \mu^{-1}(\mathbf{v}_0 \times \mathbf{c}) - \mu^{-1}r_0^{-1}\mathbf{r}_0, \quad h = \frac{1}{2}v_0^2 - \mu r_0^{-1}.
+\]
+Since $\mathbf{c}, \mathbf{e}, h$ constitute seven scalar quantities, there must be relations among them. We have already seen that $\mathbf{c} \cdot \mathbf{e} = 0$.
+
+To obtain a second relation, square both sides of Eq. (9). Since $\mathbf{v}$ is perpendicular to $\mathbf{c}$, we can replace $(\mathbf{v} \times \mathbf{c})^2$ by $v^2 c^2$ to obtain
+\begin{equation}
+\mu^2 (e^2 - 1) = 2 h c^2.
+\end{equation}
+
+If $\mathbf{c} \neq \mathbf{0}$, then $e<1$, $e=1$, or $e>1$ according to whether the energy $h$ is negative, zero, or positive. If $h \neq 0$ and $\mathbf{c} \neq \mathbf{0}$ and $a$ is the semi-major axis of the conic, then
+\begin{equation}
+a = \frac{1}{2}\mu |h|^{-1}.
+\end{equation}
+From this and the energy formula $\frac{1}{2}v^2 = (\mu/r) + h$, we obtain these basic formulas:
+\begin{align}
+v^2 &= \mu\left(\frac{2}{r} + \frac{1}{a}\right) \quad \text{if } h>0, \\
+v^2 &= \frac{2\mu}{r} \quad \text{if } h=0, \\
+v^2 &= \mu\left(\frac{2}{r} - \frac{1}{a}\right) \quad \text{if } h<0.
+\end{align}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item What can you say about the orbit if $f(r) = -\mu r^{-2}$ rather than $f(r) = \mu r^{-2}$?
+    \item Use (14--16) to prove that in the case of elliptical motion the speed of the particle at each position $Q$ is the speed it would acquire in falling to $Q$ from the circumference of a circle with center at $O$ and radius equal to $2a$.
+    \item[*] Show that if $0 < e < 1$ the period $p$ of a particle is given by the formula $p = (2\pi / \sqrt{\mu}) a^{3/2}$. This is \textit{Kepler's third law}.
+\end{enumerate}
+
+\section{Solar System and Disturbed Motion Summary}
+
+The chapter concludes with applications to relative and barycentric coordinates in the two-body problem, planetary elements in the solar system, and an overview of disturbed motion via variation of orbital elements $\mathbf{c}, \mathbf{e}$ under an external force $\mathbf{F}$.
+
+\section{Orbits Under Non-Newtonian Attraction}
+
+The elegant method used in Sec. 4 to obtain orbits is essentially due to Laplace (who, however, did not have the vector concept available to him). It is applicable specifically to Newton's law of attraction. In the general case another method must be used. We know that if $\mathbf{c} = \mathbf{0}$ the orbit is linear, so we shall assume that $\mathbf{c} \neq \mathbf{0}$. Moreover, we assume that $f(r)$ has a continuous derivative.
+
+Let us first dispose of the case of circular motion $r = r_0$. By the principle of conservation of energy, $v$ is also a constant $v_0$, so the motion is uniform. The normal acceleration in the plane of motion is $v_0^2 / r_0$ and this must be balanced by the attraction $f(r_0)$. Therefore, $v_0^2 = r_0 f(r_0)$. Since the velocity vector is perpendicular to the radius vector, it follows from $\mathbf{r} \times \mathbf{v} = \mathbf{c}$ that $r v = c$. Hence, $r_0 v_0 = c$, so that $c^2 = r_0^3 f(r_0)$. On the other hand, according to Ex. 3.3, the law of conservation of energy can be written
+\begin{equation}
+r^2 \dot{r}^2 + c^2 = 2 r^2 [f_1(r) + h].
+\end{equation}
+Since $\dot{r} = 0$, we conclude that $c^2 = 2 r_0^2 [f_1(r_0) + h]$. Therefore, circular motion implies the two relations
+\begin{equation}
+c^2 = r_0^3 f(r_0), \quad c^2 = 2 r_0^2 [f_1(r_0) + h].
+\end{equation}
+
+Conversely, we shall show that if (20) holds for the value of $r$ at some instant of time, say $t=0$, then the particle moves uniformly in a circle of radius $r_0$. According to (19), the second of Eqs. (20) implies that $\dot{r}_0 = 0$.
+
+We interrupt the argument at this point to obtain an important general formula. Starting with the equation $r^2 = \mathbf{r} \cdot \mathbf{r}$, we obtain $r \dot{r} = \mathbf{r} \cdot \mathbf{v}$ by differentiation. Another differentiation yields $r \ddot{r} + \dot{r}^2 = (\mathbf{r} \cdot \dot{\mathbf{v}}) + (\mathbf{v} \cdot \mathbf{v}) = (\mathbf{r} \cdot \dot{\mathbf{v}}) + v^2$. But (see Ex. 3.3) $v^2 = \dot{r}^2 + c^2 r^{-2}$, so that $r \ddot{r} = (\mathbf{r} \cdot \dot{\mathbf{v}}) + c^2 r^{-2}$. Since $\dot{\mathbf{v}} = -f(r) r^{-1} \mathbf{r}$, we have $(\mathbf{r} \cdot \dot{\mathbf{v}}) = -f(r) r^{-1} \mathbf{r} \cdot \mathbf{r} = -r f(r)$. Therefore $r \ddot{r} = -r f(r) + c^2 r^{-2}$ or, finally,
+\begin{equation}
+\ddot{r} - c^2 r^{-3} = -f(r).
+\end{equation}
+
+We resume the argument. According to the first of Eqs. (20), Eq. (21) has the constant solution $r = r_0$. Moreover, since the values of $r$ and $\dot{r}$ at $t=0$ are given, the uniqueness theorem described in Sec. 5 tells us that this is the only possible solution. This completes the case of circular motion.
+
+In the general case it is customary to start with (21) and remove the dependence on time by substitution from $r^2 \dot{\theta} = c$. Specifically, let $r = \rho^{-1}$. Then $\dot{r} = -\rho^{-2} \dot{\rho} = -\rho^{-2} \rho' \dot{\theta} = -\rho^{-2} \rho' c r^{-2} = -c \rho'$, where the prime ($'$) denotes differentiation with respect to $\theta$. Hence $\ddot{r} = -c \rho'' \dot{\theta} = -c^2 \rho'' \rho^2$. Equation (21) becomes
+\begin{equation}
+\rho'' + \rho = c^{-2} \rho^{-2} f\left(\frac{1}{\rho}\right).
+\end{equation}
+
+In general, this cannot be solved for $\rho$ in terms of $\theta$ in any recognizable form and we content ourselves with some special cases.
+
+Suppose first that $f(r) = \mu r^{-2}$, the Newtonian case. Then $\rho'' + \rho = \mu / c^2$. It follows that $\rho$ has the form $(\mu/c^2) + A \cos \theta + B \sin \theta$ and its reciprocal $r$ has the form demanded by (11), since $f = \theta - \omega$.
+
+Another easy case is $f(r) = \mu r^{-3}$. Then $\rho'' + \rho = \mu c^{-2} \rho$ or $\rho'' + (1 - \mu c^{-2})\rho = 0$. The solutions of this are well known.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Classify the solutions in the case $f(r) = \mu r^{-3}$ according to the sign of $1 - \mu c^{-2}$. What if $1 - \mu c^{-2} = 0$?
+    \item Show that for the direct first power law, $f(r) = \mu r$, the orbits are ellipses with center (not focus) at the origin.
+    \item If we write Eq. (21) in the form $\ddot{r} - r \dot{\theta}^2 = -f(r)$, what is the physical meaning?
+\end{enumerate}
+
+\section{Position on the Orbit: The Case h=0}
+
+We return to the problem of motion under Newtonian attraction. It was shown in Sec. 5 that a knowledge of initial values $\mathbf{r}_0, \mathbf{v}_0$ determines the motion completely. In particular, these values give us $\mathbf{c}$ and $\mathbf{e}$, which by Secs. 2 and 4 determine the orbit. But there is still something missing: where is the particle located on its orbit at a prescribed time $t_1$?
+
+It would be desirable to answer this question by giving the position $\mathbf{r}(t)$ as some explicit recognizable function of time. This is difficult to do directly. Instead, we adopt another procedure. We shall change from the original time $t$ to a fictitious "time" $u$ by a change of variable $t = t(u)$. If this change of variable is suitably chosen, it is easy to locate the particle for a prescribed value $u_1$ of $u$. In order to locate the particle at the real time $t_1$, it will be necessary to solve the equation $t_1 = t(u_1)$ for the corresponding value of $u_1$. With the choice of $t(u)$ made in this chapter, the variable $u$ is called by the astronomers the \textit{eccentric anomaly}.
+
+We start with Eq. (19), remembering that in the case of Newtonian attraction the function $f_1(r)$ is $\mu / r$. Then
+\begin{equation}
+(r\dot{r})^2 + c^2 = 2(\mu r + h r^2).
+\end{equation}
+
+It will be supposed that $u$ is chosen in such a fashion that $r\dot{u}$ is a constant $k$. Specifically, let
+\begin{equation}
+u = k \int_\tau^t \frac{d\tau}{r(\tau)},
+\end{equation}
+where $k$ and $\tau$ will be selected later. It is remarkable that the change of variable involves the still unknown function $r(t)$, but this will take care of itself. Since
+\[
+\dot{r} = \frac{dr}{du}\dot{u} = \frac{dr}{du} k r^{-1},
+\]
+Eq. (23) becomes
+\begin{equation}
+k^2 (r')^2 + c^2 = 2(\mu r + h r^2),
+\end{equation}
+where now the prime ($'$) denotes differentiation with respect to $u$.
+
+The treatment of this equation depends on the sign of $h$. In this section we confine ourselves to the case $h=0$. With the choice $k^2 = \mu$, Eq. (25) then reads
+\begin{equation}
+(r')^2 + \frac{c^2}{\mu} = 2r.
+\end{equation}
+
+If we differentiate both sides, the result is $2r'r'' = 2r'$. Therefore, since $r'$ cannot vanish over an interval (or $r$ would be a constant!), it follows that $r'' = 1$. Therefore $r$ is a quadratic in $u$ which we write $r = \frac{1}{2}(u - u_0)^2 + A$. Substitution into (26) shows that $A = c^2 / 2\mu$. Moreover, since $u$ is unspecified within an arbitrary constant by (24), we may choose $u_0 = 0$. Then
+\[
+r = \frac{1}{2}\left(u^2 + \frac{c^2}{\mu}\right).
+\]
+
+According to (24), $du/dt = k/r$ or $r \, du = k \, dt$. Moreover $u=0$ when $t=\tau$. Therefore
+\[
+k \int_\tau^t dt = \int_0^u r \, du = \frac{1}{2} \int_0^u \left(u^2 + \frac{c^2}{\mu}\right) du,
+\]
+or, because $k^2 = \mu$,
+\begin{equation}
+\sqrt{\mu}(t - \tau) = \frac{1}{6}u^3 + \frac{c^2}{2\mu}u, \quad r = \frac{1}{2}\left(u^2 + \frac{c^2}{\mu}\right).
+\end{equation}
+
+Observe that, by the first equation of the pair, $t$ is a strictly increasing function of $u$. This means that this equation can be solved uniquely for $u$ in terms of $t$. Call this solution $u(t)$. Then $r = \frac{1}{2}[(u(t))^2 + (c^2/\mu)]$. It is easily verified that this satisfies the differential equation (23) when $h=0$.
+
+For the interpretation of $\tau$, it is best to separate the cases $c \neq 0$ and $c = 0$. If $c \neq 0$ and $h = 0$, then $e = 1$, and we obtain for the orbit the parabola
+\begin{equation}
+r = \frac{c^2/\mu}{1 + \cos f}.
+\end{equation}
+The smallest value of $r$ is $c^2/2\mu$ and is achieved when $f=0$. But this is the value of $r$ when $u=0$, or $t=\tau$. Therefore $\tau$ is the time at which the particle is closest to the origin; it is called the \textit{time of pericenter passage}. It can occur either before or after the initial time $t=0$, but, since $\dot{f} > 0$, it can occur only once.
+
+If $c=0$, the equations read
+\begin{equation}
+6\sqrt{\mu}(t-\tau) = u^3, \quad r = \frac{1}{2}u^2.
+\end{equation}
+Therefore the time $t=\tau$ corresponds to collision with the origin. It must occur at some time. If $\tau > 0$ then it occurs after the initial time; the motion after the time $\tau$ is no longer governed by the original equations, and we can talk about the motion only in the time interval $-\infty < t < \tau$. If $\tau < 0$, then the particle has been "emitted" from $O$ at the time $t=\tau$ and we can speak of the motion only in the interval $\tau < t < \infty$.
+
+To locate the position of the particle at time $t$, given $\mathbf{r}_0$ and $\mathbf{v}_0$, we proceed as follows. By the second of Eqs. (27), $r\dot{r} = u\dot{u} = u k r^{-1}$. Therefore $r\dot{r} = (\mathbf{r} \cdot \mathbf{v}) = \sqrt{\mu}u$. Then the value $u_0$ at $t=0$ is given by $\sqrt{\mu}u_0 = (\mathbf{r}_0 \cdot \mathbf{v}_0)$. Now let $t=0$, $u=u_0$ in the first of Eqs. (27). This determines $\tau$. In order to find $r$ for a given value of $t$ we work backwards. Solve the first of Eqs. (27) for $u=u(t)$ and substitute into the second.
+
+There are now two cases. If $c=0$, then this knowledge of $r$ determines the position completely since the line $\mathbf{e}$ containing the motion is known. On the other hand, if $c \neq 0$, it follows from (28) that there are two possible values of $f$ for each value of $r$. It is clear that we must take $f$ positive if $t > \tau$, $f$ negative if $t < \tau$; alternatively, $f > 0$ if $u > 0$, $f < 0$ if $u < 0$. The coordinates $(r, f)$ then locate the particle completely.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item There is a standard formula from algebra for solving the cubic in (27) for $u=u(t)$. Write out the solution explicitly.
+    \item Excluding the cases of collision, show that if $h=0$, then $r\vert{}t\vert{}^{-2/3} \to (\frac{9}{2}\mu)^{1/3}$ as $\vert{}t\vert{} \to \infty$. Compare this with the corresponding result in case $h>0$. (See Ex. 5.5.)
+    \item Show that $u = (c/\sqrt{\mu}) \tan \frac{f}{2}$, thus relating the two anomalies in the case $c \neq 0$. \textit{Hint}: equate $r$ as given by (27) and by (28).
+\end{enumerate}
+
+\section{Position on the Orbit: The Case h not zero}
+
+If $h \neq 0$, there are these possible motions: linear if $c=0$, hyperbolic if $c \neq 0, h > 0$, and elliptic if $c \neq 0, h < 0$. We now turn to the problem of location on the orbit at a prescribed time $t$.
+
+Once again we start with the Eqs. (25) with the independent variable $u$ defined by (24). This time we choose $k^2 = 2|h|$ or, according to (13), $k^2 = \mu / a$. On division by $k^2$, Eq. (25) becomes
+\[(r')^2 + \frac{a c^2}{\mu} = 2a r + \sigma(h) r^2,\]
+where $\sigma(h) = 1$ if $h > 0$ and $\sigma(h) = -1$ if $h < 0$. Add $\sigma(h) a^2$ to both sides and use the fact that $c^2 / \mu = a(e^2 - 1)\sigma(h)$, as in (12). We obtain
+\[(r')^2 + a^2 e^2 \sigma(h) = \sigma(h)[a + \sigma(h) r]^2.\]
+
+Now define a new function $\rho(u)$ by
+\begin{equation}
+e a \rho = a + \sigma(h) r.
+\end{equation}
+This converts the preceding equation for $r'$ into
+\[(\rho')^2 - \sigma(h) \rho^2 = -\sigma(h).\]
+It is easily verified that if we rule out the "singular" solutions $\rho = \pm 1$, the equation is satisfied by $\rho = \cosh(u + k_1)$ if $h > 0$ and $\rho = \cos(u + k_2)$ if $h < 0$. According to (24), where the choice of $\tau$ is not yet specified, we are free to choose $k_1$ and $k_2$. Let them be zero. Then, by (30), we obtain $r = a(e \cosh u - 1)$ if $h > 0$ and $r = a(1 - e \cos u)$ if $h < 0$. According to (24), we have $k \, dt = r \, du$. Since $u=0$ when $t=\tau$, we can integrate both sides to obtain $k(t-\tau) = \int_0^u r \, du$. Substituting for $r$ each of the functions just obtained, we get the parametric pairs
+\begin{equation}
+r = a(e \cosh u - 1), \quad n(t - \tau) = e \sinh u - u \quad \text{if } h > 0,
+\end{equation}
+and
+\begin{equation}
+r = a(1 - e \cos u), \quad n(t - \tau) = u - e \sin u \quad \text{if } h < 0.
+\end{equation}
+
+The coefficient $n$ is defined by $n = k/a$ or
+\begin{equation}
+n = \mu^{1/2} a^{-3/2},
+\end{equation}
+and is called the \textit{mean motion}. Observe that in the case of elliptic motion $n = 2\pi / p$ where $p$ is the period (see Ex. 5.3), so that $n$ is simply the frequency.
+
+Observe that if $u=0$, then $t=\tau$ and $r = a|e - 1|$. It follows from the equation of the orbit, namely
+\begin{equation}
+r = \frac{a|e^2 - 1|}{1 + e \cos f},
+\end{equation}
+that if $c \neq 0$, $\tau$ is a time of pericenter passage. On the other hand, if $c = 0$, then $e = 1$, so that $r = 0$ and $\tau$ is a time of collision with or emission from the origin.
+
+From this point on it is well to separate the cases $h > 0$ and $h < 0$. This is done in Secs. 9 and 10.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Show from the Eqs. (31) that if $h > 0$, then as $\vert{}t\vert{} \to \infty$ the ratio $r/t$ approaches $\sqrt{2h}$, provided that the value $r=0$ is not reached at a finite value of $t$. This gives an alternative solution of Ex. 5.5.
+    \item Show from the formula $r + \mathbf{e} \cdot \mathbf{r} = c^2 / \mu$ that if $h > 0, c \neq 0$, the unit vector $\mathbf{r}/r$ approaches a limit vector $\mathbf{l}$ as $t \to \infty$ and that $\mathbf{e} \cdot \mathbf{l} = -1$. Then, according to the formula
+    \[\mu(\mathbf{c} \times \mathbf{e}) = c^2 \mathbf{v} - \mu \frac{\mathbf{c} \times \mathbf{r}}{r},\]
+    easily derived from (9), the vector $\mathbf{v}$ also approaches a limit $\mathbf{V}$. What is the length of $\mathbf{V}$?
+    \item[*] By matching each of Eqs. (31) and (32) with (34) pairwise, obtain these formulas connecting true and eccentric anomalies:
+    \begin{align*}
+    \tan \frac{f}{2} &= \left(\frac{e+1}{e-1}\right)^{1/2} \tanh \frac{u}{2}, \quad h > 0, \\
+    \tan \frac{f}{2} &= \left(\frac{1+e}{1-e}\right)^{1/2} \tan \frac{u}{2}, \quad h < 0.
+    \end{align*}
+    \item[*] Show that for each value of $t$ each of the equations
+    \begin{align*}
+    n(t - \tau) &= e \sinh u - u, \quad e \ge 1, \\
+    n(t - \tau) &= u - e \sin u, \quad 0 < e \le 1,
+    \end{align*}
+    has a unique solution $u$. They are known as \textit{Kepler's equations}.
+\end{enumerate}
+
+\section{Position on the Orbit: The Case h bigger than 0}
+
+We start with the Eqs. (31), which we reproduce here as
+\begin{equation}
+r = a(e \cosh u - 1)
+\end{equation}
+and
+\begin{equation}
+n(t - \tau) = e \sinh u - u.
+\end{equation}
+
+The first step is the determination of $\tau$ from $\mathbf{r}_0$ and $\mathbf{v}_0$. Starting with the formulas
+\[\mathbf{r} \cdot \mathbf{v} = r \dot{r} = r r' \dot{u} = r r' k r^{-1} = k r' = \sqrt{\mu a} e \sinh u,\]
+we see that the value $u_0$ of $u$ at $t=0$ is given by $(\mathbf{r}_0 \cdot \mathbf{v}_0) = \sqrt{\mu a} e \sinh u_0$. Now let $t=0$ in (36) and we find that $\tau$ is given by $-n\tau = e \sinh u_0 - u_0$. Remember that if $c=0$, then time $\tau$ corresponds to a collision or emission; hence (36) is valid only if $t < \tau$ in the first case and $t > \tau$ in the second.
+
+Now to determine the location at a time $t$, we must solve (36) for $u$ and then substitute into (35) to obtain the corresponding value of $r$. If $c=0$ the motion is linear and the location is complete. If $c \neq 0$ there are two possible values of $f$ which satisfy
+\[r = \frac{a(e^2 - 1)}{1 + e \cos f}.\]
+Clearly, we must choose $f > 0$ if $t > \tau$ and $f < 0$ if $t < \tau$.
+
+The quantity $l = n(t - \tau)$ is known as the \textit{mean anomaly}. If $t$ is given, $l$ is determined and the main problem in the preceding computation is the solution of $l = e \sinh u - u$ for $u$. A solution for the function $u = u(l)$ in some recognizable form is lacking, and the problem is usually treated as a numerical one. A simple procedure is this. For the given value of $l$, plot the line $y = l + u$ and the curve $y = e \sinh u$. Then their intersection yields a value $u_0$ which, because of the roughness of the method, will generally be a first approximation to the answer.
+
+Improved approximations can be obtained by Newton's method, as follows. Let $y = l + u - e \sinh u$. We seek the value of $u$ for which $y$ vanishes, starting with the approximation $u = u_0$. Draw the tangent to the curve at $u_0$ and find where this tangent hits the $y$-axis. This gives an improved value $u_1$ and the method can be repeated. Analytically, if $u_n$ is the result of $n$ successive uses of the method, then
+\[u_{n+1} = u_n + \frac{l + u_n - e \sinh u_n}{e \cosh u_n - 1}.\]
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Solve the equation $1.667 = 2 \sinh u - u$ numerically.
+\end{enumerate}
+
+
+
+\section{Position on the Orbit: The Case $h < 0$}
+
+The parametric equations in the case of negative energy read
+\begin{equation}
+r = a(1 - e \cos u)
+\end{equation}
+and
+\begin{equation}
+l = u - e \sin u,
+\end{equation}
+where $l$ is the mean anomaly $n(t - \tau)$.
+
+The quantity $u$ has an important geometric meaning if $c \neq 0$. In fact, in most treatments of the subject, $u$ is introduced by its geometric interpretation rather than as an analytical device. The motivation for following the procedure we have adopted is the fact that in the three-body problem to be discussed later an analogue of (24) has important significance, whereas the geometric meaning of $u$ will be lost.
+
+To describe the geometry, consider an ellipse corresponding to an orbit. The center of attraction is $O$, $P$ is the pericenter, and $C$ is the center of the ellipse. Let $Q$ be a position of the particle when the true anomaly is $f$. Project $Q$ to that point $S$ of the auxiliary circle for which $SQ$ is perpendicular to $CP$. Then the angle $PCS$ is $u$.
+
+Observe that as $Q$ moves around the ellipse, $u$ and $f$ each change by $2\pi$ every time $Q$ goes through pericenter. As in the earlier cases, we must determine $\tau$. Since the particle goes through $P$ periodically, $\tau$ is not uniquely determined by $\mathbf{r}_0, \mathbf{v}_0$. We shall agree, however, to choose $\tau$ as follows if $c \neq 0$. If at $t=0, f_0 > 0$, that is, if the particle is on the upper half of the ellipse, then $\tau$ is the first time before $t=0$ that the particle went through $P$. On the other hand, if $f_0 < 0$ then $\tau$ is the first time after $t=0$ that the particle will go through pericenter.
+
+Analytically the computation goes this way. Since
+\begin{equation}
+\mathbf{r} \cdot \mathbf{v} = r \dot{r} = r r' \dot{u} = r r' k r^{-1} = \sqrt{\frac{\mu}{a}} r' = \sqrt{\mu a} e \sin u,
+\end{equation}
+it follows that $u_0$ must satisfy $\mathbf{r}_0 \cdot \mathbf{v}_0 = \sqrt{\mu a} e \sin u_0$. In addition, in the interval $-\pi < u \le \pi$ there are, in general, exactly two values of $u_0$ which satisfy $r_0 = a(1 - e \cos u_0)$, each the negative of the other. But of these only one can satisfy the preceding relation involving $\mathbf{r}_0 \cdot \mathbf{v}_0$. Choose that one to be the value to be substituted into $-n\tau = u_0 - e \sin u_0$.
+
+If $c=0$ precisely the same argument will yield a value of $\tau$, but the geometric interpretation is altered. Since $\mathbf{r}_0 \cdot \mathbf{v}_0 = r_0 \dot{r}_0$, the choice makes $\tau > 0$ if $\dot{r}_0 < 0$ and $\tau < 0$ if $\dot{r}_0 > 0$.
+
+From now on the procedure is the same as in the cases $h \ge 0$. The main problem is the solution of Kepler's equation (38). That can be accomplished numerically as in the case of positive energy, but a simplification should be observed. The equation is unchanged if we simultaneously add or subtract any multiple of $2\pi$ to both $l$ and $u$. Therefore, when $l$ is given, add or subtract a multiple of $2\pi$ to bring it into the range $-\pi \le l \le \pi$. Moreover, the equation is unchanged if $l$ and $u$ are simultaneously replaced by $-l$ and $-u$, respectively. This means that $u$ is an odd function of $l$ and it is enough to solve the equation when $0 \le l \le \pi$. When $l=0, u=0$ and when $l=\pi, u=\pi$. Therefore, the problem is reduced to the range $0 < l < \pi$. It is clear that the values of $u$ also lie in the range $0 < u < \pi$.
+
+If the eccentricity is in the range $0 < e < 1$, there exist analytic solutions of the problem.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item[*] Prove that if $0 < e < 1$, the function $u(l)$ defined by (38) has the property that $u(l) - l$ is periodic of period $2\pi$ in $l$, is odd, vanishes at $l=0$ and $l=\pi$, and has a continuous derivative. Therefore, it may be expanded in a uniformly convergent Fourier series
+    \[
+    u(l) - l = \sum_{n=1}^\infty u_n \sin n l.
+    \]
+    Prove that
+    \[
+    u_n = \frac{2}{\pi n} \int_0^\pi \cos n(u - e \sin u) \, du.
+    \]
+    \item[*] Let $Q_0, Q_1$ be two positions on an elliptic orbit, and let $u_0, u_1$ be the corresponding eccentric anomalies. Assume $u_1 > u_0$. Prove that the distance $Q_0 Q_1$ is $2a \sin \alpha \sin \beta$, where $\alpha = \frac{1}{2}(u_1 - u_0)$ and $\beta$ is defined by $\cos \beta = e \cos \frac{1}{2}(u_1 + u_0), 0 < \beta < \pi$.
+    \item Prove Lambert's theorem, which says that for an elliptic orbit the time occupied in moving from one position to another depends only on the sum of the distances from $O$ of the two positions, and on the length of the chord joining the positions.
+\end{enumerate}
+
+\section{Determination of the Path of a Particle}
+
+In the preceding theory we have solved the problem of the determination of the motion of a particle moving under the inverse square law $f(r) = \mu r^{-2}$ on the assumption that $\mathbf{r}_0$ and $\mathbf{v}_0$ are known at some time $t=0$. In practice, $\mathbf{r}_0$ and $\mathbf{v}_0$ cannot be determined directly, so the problem arises of the determination of the motion when other types of data are given. We shall be content with one example, highly idealized for the sake of illustration.
+
+Suppose the center of attraction is the center of the earth, regarded as a point mass, and that the particle is an artificial satellite moving in elliptic motion. Its positions $\mathbf{r}_0$ and $\mathbf{r}_1$ are observed in succession at times $\tau$ units apart. It will be assumed that the angle $g$ swept out by the radius vector $\mathbf{r}$ in moving from $\mathbf{r}_0$ to $\mathbf{r}_1$ is small enough so that the area caught between the chord joining the observed positions and the orbit itself does not contain $O$. It may, however, contain the "empty" focus $F$, that is, the focus which is not the center of attraction.
+
+The plane of motion is determined by $\mathbf{r}_0$ and $\mathbf{r}_1$. Let $\mathbf{e}$ be the (unknown) eccentric axis and $f$ the true anomaly measured from $\mathbf{e}$. Then the conic has the equation
+\[
+r = \frac{a(1 - e^2)}{1 + e \cos f}.
+\]
+
+Suppose now that $a$ has been found by some means. We shall show how to find the remaining constants. Let $f_0$ be the true anomaly of the first position. Then $f_0 + g$ is the anomaly of the second. Hence, we have the relations
+\begin{equation}
+r_1 = \frac{a(1 - e^2)}{1 + e \cos(f_0 + g)}, \quad r_0 = \frac{a(1 - e^2)}{1 + e \cos f_0}.
+\end{equation}
+
+From these, the unknowns $e$ and $f_0$ can be determined. This locates the eccentric axis, which is forward of $\mathbf{r}_0$ by the angle $-f_0$ if $f_0 < 0$, and back of it by $f_0$ if $f_0 > 0$. The orbit is now completely determined.
+
+However, position on the orbit is not. For this we need to know $\mathbf{v}_0$, the velocity vector corresponding to $\mathbf{r}_0$. For then the problem becomes the initial condition problem discussed in the earlier sections. Now the components of $\mathbf{v}_0$ are $\dot{r}_0$ in the direction $\mathbf{r}_0$, and $c/r_0$ perpendicular to it in the direction of motion (see Ex. 3.3). So all we need are the values of $\dot{r}_0$ and $c$. The latter can be found from $c^2 = \mu a (1 - e^2)$, the former from
+\[
+\dot{r}_0^2 + \frac{c^2}{r_0^2} = \mu \left(\frac{2}{r_0} - \frac{1}{a}\right),
+\]
+where $\dot{r}_0 > 0$ if $f_0 > 0$ and $\dot{r}_0 < 0$ if $f_0 < 0$.
+
+There remains the determination of $a$ whose value was assumed to be known in the preceding discussion. If the time between observations were a period, then $a$ could be found from Kepler's third law. But $\tau$ is less than a period and another method must be found. The key is Lambert's theorem.
+
+Let $u_0, u_1$ be the eccentric anomalies at the two positions, where $-\pi < u_0 \le \pi, -\pi < u_1 \le \pi$. Then $r_1 = a(1 - e \cos u_1), r_0 = a(1 - e \cos u_0)$ and
+\[
+r_1 + r_0 = 2a\left[1 - e \cos \frac{1}{2}(u_1 - u_0) \cos \frac{1}{2}(u_1 + u_0)\right].
+\]
+Therefore, using the notation of Ex. 10.2, $r_1 + r_0 = 2a(1 - \cos \alpha \cos \beta)$. Moreover, the distance $\rho$ between the positions is given by $\rho = 2a \sin \alpha \sin \beta$. Therefore
+\begin{align*}
+r_1 + r_0 + \rho &= 2a[1 - \cos(\alpha + \beta)] = 4a \sin^2 \frac{1}{2}(\alpha + \beta), \\
+r_1 + r_0 - \rho &= 2a[1 - \cos(\alpha - \beta)] = 4a \sin^2 \frac{1}{2}(\alpha - \beta).
+\end{align*}
+
+Since $n(t - \tau) = u - e \sin u$ gives the eccentric anomaly at time $t$, it follows that the elapsed time $\tau$ between observations is given by
+\begin{align*}
+n\tau &= (u_1 - u_0) - e(\sin u_1 - \sin u_0) \\
+&= (u_1 - u_0) - 2e \sin \frac{1}{2}(u_1 - u_0) \cos \frac{1}{2}(u_1 + u_0) \\
+&= 2\alpha - 2 \sin \alpha \cos \beta.
+\end{align*}
+
+Observe that $\rho$ is known because $r_1, r_0$ and the angle $g$ between the position vectors is known. In fact, by the law of cosines $\rho^2 = r_1^2 - 2r_0 r_1 \cos g + r_0^2$. In summary, let $\epsilon = \alpha + \beta, \delta = \beta - \alpha$, and replace $n$ by its value $\mu^{1/2} a^{-3/2}$. Then we have three equations
+\begin{align*}
+4a \sin^2 \frac{\epsilon}{2} &= r_1 + r_0 + \rho, \\
+4a \sin^2 \frac{\delta}{2} &= r_1 + r_0 - \rho, \\
+\mu^{1/2} \tau &= a^{3/2}[\epsilon - \delta - (\sin \epsilon - \sin \delta)],
+\end{align*}
+for the unknowns $\epsilon, \delta, a$. If $\epsilon$ and $\delta$ can be found from the first two, their values can be substituted into the third, giving one equation for the determination of $a$.
+
+There is a difficulty here because the solutions for $\epsilon$ and $\delta$ are not unique. Since $-\pi < u_0 \le \pi, -\pi < u_1 \le \pi$ and $u_0 < u_1$, we know that $0 < \alpha \le \pi$. Also, $0 < \beta < \pi$ by its definition. Therefore $0 < \epsilon < 2\pi$. Similarly, $-\pi < \delta < \pi$. Hence, if $(\epsilon_1, \delta_1)$ is the smallest pair of positive angles satisfying the equations for $\epsilon$ and $\delta$, the remaining pairs are $(2\pi - \epsilon_1, \delta_1), (\epsilon_1, -\delta_1)$ and $(2\pi - \epsilon_1, -\delta_1)$. It turns out that the last two cases are excluded by our assumption that the shaded area does not contain $O$.
+
+The proper choice of $\epsilon$ is $\epsilon_1$ if the shaded area does not contain $F$, otherwise it is $2\pi - \epsilon_1$. Therefore the equation for $a$ is
+\[
+\mu^{1/2} \tau = a^{3/2}[\epsilon_1 - \delta_1 - (\sin \epsilon_1 - \sin \delta_1)]
+\]
+in the first case, and
+\[
+\mu^{1/2} \tau = a^{3/2}[2\pi - \epsilon_1 - \delta_1 + (\sin \epsilon_1 + \sin \delta_1)]
+\]
+in the second. It follows, therefore, that under the given conditions, two orbits satisfy the given data.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Show how Eqs. (40) determine $e$ and $f_0$.
+\end{enumerate}
+
+\section{Expansions in Elliptic Motion}
+
+We have already seen in Ex. 10.1 that in case $0 < e < 1$ Kepler's equation
+\begin{equation}
+l = u - e \sin u
+\end{equation}
+has a solution which permits expansion of $u(l) - l$ in a uniformly convergent sine series
+\begin{equation}
+u(l) - l = \sum_{n=1}^\infty u_n \sin n l.
+\end{equation}
+
+According to the standard formula for the coefficients of a sine series,
+\[
+u_n = \frac{2}{\pi} \int_0^\pi [u(l) - l] \sin n l \, dl.
+\]
+To evaluate the integral, write this as
+\[
+u_n = -\frac{2}{\pi n} \int_0^\pi [u(l) - l] \, d(\cos n l)
+\]
+and integrate by parts to obtain
+\[
+u_n = \frac{2}{\pi n} \int_0^\pi \cos n l \, d[u(l) - l] = \frac{2}{\pi n} \int_0^\pi \cos n l \, du(l).
+\]
+Now let $l = u - e \sin u$, according to (41). The limits of integration are unchanged, so that
+\[
+u_n = \frac{2}{\pi n} \int_0^\pi \cos n(u - e \sin u) \, du.
+\]
+
+The Bessel functions $J_n(x)$ can be defined as
+\[
+J_n(x) = \frac{1}{\pi} \int_0^\pi \cos(n u - x \sin u) \, du.
+\]
+It follows that $u_n = (2/n) J_n(n e)$ and Eq. (42) takes the form
+\[
+u = l + 2 \sum_{n=1}^\infty n^{-1} J_n(n e) \sin n l,
+\]
+so that by (41) once again,
+\[
+e \sin u = 2 \sum_{n=1}^\infty n^{-1} J_n(n e) \sin n l.
+\]
+
+According to (41), $dl/du = 1 - e \cos u = r/a$. Therefore, if we differentiate the last series with respect to $l$ we obtain
+\[
+(e \cos u) \frac{a}{r} = 2 \sum_{n=1}^\infty J_n(n e) \cos n l.
+\]
+Since $e \cos u = 1 - (r/a)$,
+\begin{equation}
+\frac{a}{r} = 1 + 2 \sum_{n=1}^\infty J_n(n e) \cos n l.
+\end{equation}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Give a proof of the last formula starting with $(1 - e \cos u)^{-1} = \frac{c_0}{2} + \sum_{n=1}^\infty c_n \cos n l$, where
+    \[
+    c_n = \frac{2}{\pi} \int_0^\pi (1 - e \cos u)^{-1} \cos n l \, dl = \frac{2}{\pi} \int_0^\pi \cos n l \, du.
+    \]
+\end{enumerate}
+
+\section{Elements of an Orbit}
+
+In the preceding treatment of the non-linear case $c \neq 0$, the coordinate system used is indeterminate in one respect. In the plane of motion perpendicular to $\mathbf{c}$, a system of axes $x, y$ is installed to form a right-handed coordinate system with respect to $\mathbf{c}$. Since $r^2 \dot{\theta} = c$, the motion is in the direction of increasing $\theta$. The orbit is completely determined by $\mathbf{c}, \mathbf{e}$ and position on it by $\tau$, time of pericenter passage. Alternatively, we may say that once the $x$-axis is in place everything is determined by the quantities
+\begin{equation}
+e, \quad \begin{cases} a & \text{if } e \neq 1, \\ c & \text{if } e = 1, \end{cases} \quad \omega, \quad \tau.
+\end{equation}
+
+Now suppose, as is the case in practice, that a prescribed coordinate system $X, Y, Z$ is given with its origin at $O$. The problem is now that of describing the motion in the prescribed system. What must be done is to find a unique prescription for the $x$-axis. Then points in the $x, y, z$ coordinate system can be described in the $X, Y, Z$ system.
+
+If $\mathbf{c}$ falls on the positive $Z$-axis, it is reasonable to choose the $x$-axis to fall along $X$; and if $\mathbf{c}$ falls on the negative $Z$-axis, it is reasonable to choose the $x$-axis to fall along $Y$ in order to preserve the right-handed orientation.
+
+Otherwise the plane of motion is determined by $i$, the angle from $Z$ to $\mathbf{c}$, and by the line of intersection of that plane with the $XY$-plane. The angle $i$ is called the \textit{angle of inclination}, or simply the \textit{inclination}, and the line, the \textit{line of nodes}.
+
+It is now customary to choose the $x$-axis in the plane of motion as follows. First exclude that rare case of non-elliptic motion in which the line of nodes falls along the axis of the conic. Then the orbit will cut twice through the line of nodes, once on its way "up," the other on the way down. Let $S$ be the point at which the particle cuts on its upward journey. $S$ is called the \textit{ascending node}, and $OS$ is chosen as the positive $x$-axis. The angle $XOS$, measured counterclockwise as seen from the positive $Z$-axis, is called the \textit{longitude of the ascending node}, denoted by $\Omega$. The angles $i$ and $\Omega$ accomplish the purpose of fixing the plane of motion. Therefore they, in conjunction with the numbers listed in (44), determine the motion completely. It is customary to use in place of $\omega$ the sum $\varpi = \Omega + \omega$, called the \textit{longitude of pericenter}. Except for the rare cases just excluded, the orbit and position on it are then completely determined by the six numbers, called the \textit{elements of the orbit}:
+\begin{equation}
+i, \quad \Omega; \quad e, \quad \begin{cases} a & \text{if } e \neq 1, \\ c & \text{if } e = 1, \end{cases} \quad \varpi; \quad \tau.
+\end{equation}
+The first two determine the plane of motion, the next three the orbit in the plane, the last the position of the mass particle on that orbit.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Find formulas for changing the coordinates of the particle in its plane of motion to coordinates in the $XYZ$ system.
+\end{enumerate}
+
+\section{The Two-Body Problem}
+
+Once the solution of the central force problem has been achieved, it is possible to solve what appears at first sight to be a more complicated problem: to describe the motion of a system of two mass particles moving according to their mutual gravitational attraction. This is known as the two-body problem.
+
+Let $O$ represent a fixed point in the space of motion, let $m_1, m_2$ denote the masses of the two particles, $\mathbf{r}_1, \mathbf{r}_2$ their positions, and $r$ the distance between them. Clearly, $r = |\mathbf{r}_2 - \mathbf{r}_1|$. According to Newton's law of universal gravitation, the force of attraction between the particles is $G m_1 m_2 r^{-2}$ where $G$ is a constant depending solely on the choice of units. The differential equations are then
+\begin{equation}
+m_1 \ddot{\mathbf{r}}_1 = \frac{G m_1 m_2}{r^2} \frac{\mathbf{r}_2 - \mathbf{r}_1}{r}, \quad m_2 \ddot{\mathbf{r}}_2 = \frac{G m_2 m_1}{r^2} \frac{\mathbf{r}_1 - \mathbf{r}_2}{r},
+\end{equation}
+and it is assumed that initial values of $\mathbf{r}_1, \mathbf{r}_2, \dot{\mathbf{r}}_1, \dot{\mathbf{r}}_2$ are given.
+
+It is possible to reduce the problem to the central force problem by the following procedure, called the \textit{reduction to relative coordinates}. Divide the first of Eqs. (46) by $m_1$, the second by $m_2$ and subtract the first from the second. If $\mathbf{r}$ denotes $\mathbf{r}_2 - \mathbf{r}_1$ we find that
+\begin{equation}
+\ddot{\mathbf{r}} = -\mu r^{-3} \mathbf{r}, \quad \mu = G(m_1 + m_2).
+\end{equation}
+
+Clearly, initial values of $\mathbf{r}$ and $\mathbf{v}$ are known from the corresponding values for the original system (46). But (47) is precisely the central force problem with a special choice of $\mu$, and all the preceding theory is applicable. Once $\mathbf{r}$ is determined, so is the right-hand side of each Eq. (46), from which both $\mathbf{r}_1$ and $\mathbf{r}_2$ can be obtained. In summary, each particle moves as if it were a unit mass attracted to a fixed center located at the other mass, with $\mu = G(m_1 + m_2)$. The orbit of each, as seen from the other, is called a \textit{relative orbit}. Equation (47) is unchanged if $\mathbf{r}$ is replaced by $-\mathbf{r}$. Therefore, the relative orbits are geometrically identical.
+
+Another procedure, called the \textit{reduction to barycentric coordinates}, is also important. First add Eqs. (46) together as they stand. Then $m_1 \ddot{\mathbf{r}}_1 + m_2 \ddot{\mathbf{r}}_2 = \mathbf{0}$. This has an important interpretation. Let
+\[
+\mathbf{r}_c = \frac{m_1 \mathbf{r}_1 + m_2 \mathbf{r}_2}{m_1 + m_2}
+\]
+denote the position vector of the center of mass $O'$ of the two particles. Clearly it lies on the line joining them. Then $\ddot{\mathbf{r}}_c = \mathbf{0}$. It follows that
+\begin{equation}
+\mathbf{r}_c = \mathbf{a} t + \mathbf{b},
+\end{equation}
+where $\mathbf{a}$ and $\mathbf{b}$ are constant vectors determined by the initial conditions. This gives the principle of \textit{conservation of linear momentum}: the center of mass moves in a straight line with uniform velocity. The system (46) is of order twelve. The vectors $\mathbf{a}$ and $\mathbf{b}$ provide six constants of the motion, which leaves six more to be accounted for.
+
+To discover the other six, we move the origin of coordinates to the center of mass. This means that in (46) we replace $\mathbf{r}_1$ by $\mathbf{r}_1 - \mathbf{r}_c$ and $\mathbf{r}_2$ by $\mathbf{r}_2 - \mathbf{r}_c$. Since $\ddot{\mathbf{r}}_c = \mathbf{0}$, the Eqs. (46) remain unaltered by the change, and we may suppose from this point on that the origin is fixed at $O'$, the center of mass. $\mathbf{r}_1$ and $\mathbf{r}_2$ are positions relative to the center of mass.
+
+We now proceed in this way. Let $r_1$ and $r_2$ denote the lengths of $\mathbf{r}_1$ and $\mathbf{r}_2$, respectively. Then
+\begin{equation}
+r = r_1 + r_2, \quad m_1 r_1 = m_2 r_2, \quad m_1 \mathbf{r}_1 + m_2 \mathbf{r}_2 = \mathbf{0}.
+\end{equation}
+This enables us to rewrite (46) as a pair of equations which are formally independent of one another, namely:
+\begin{equation}
+\ddot{\mathbf{r}}_1 = -(G m_2^3 M^{-2}) r_1^{-3} \mathbf{r}_1, \quad \ddot{\mathbf{r}}_2 = -(G m_1^3 M^{-2}) r_2^{-3} \mathbf{r}_2,
+\end{equation}
+where $M = m_1 + m_2$. Actually one of these suffices since $m_1 \mathbf{r}_1 + m_2 \mathbf{r}_2 = \mathbf{0}$. Since each is of the form $\ddot{\mathbf{r}} = -\mu r^{-3}\mathbf{r}$, with a special value of $\mu$, we have accounted for six more constants, namely the elements of either orbit relative to the center of mass.
+
+The conclusion is that the center of mass moves uniformly and each of the particles moves with respect to that center of mass as if a fictitious force of attraction were located there with $\mu = G m_2^3 M^{-2}$ for the first mass, and $\mu = G m_1^3 M^{-2}$ for the second.
+
+In what follows, we suppose the origin fixed at the center of mass. The potential energy of the system is defined to be $-U^*$, where
+\begin{equation}
+U^* = G m_1 m_2 r^{-1},
+\end{equation}
+and the kinetic energy $T^*$ is defined to be
+\begin{equation}
+T^* = \frac{1}{2}(m_1 v_1^2 + m_2 v_2^2),
+\end{equation}
+where $v_1 = \dot{r}_1$ and $v_2 = \dot{r}_2$. Now let us examine each of the Eqs. (50) as if it corresponds to a central force problem. According to (6), each corresponds to a constant total "energy" defined, respectively, by
+\[
+h_1 = \frac{1}{2}m_1 v_1^2 - G m_1 m_2^3 M^{-2} r_1^{-1} \equiv T_1 - U_1
+\]
+and
+\[
+h_2 = \frac{1}{2}m_2 v_2^2 - G m_2 m_1^3 M^{-2} r_2^{-1} \equiv T_2 - U_2.
+\]
+Using (49), we can conclude that $T^* = T_1 + T_2, U^* = U_1 + U_2$. Moreover,
+\[
+\frac{h_1}{h_2} = \frac{U_1}{U_2} = \frac{T_1}{T_2} = \frac{m_2}{m_1}.
+\]
+Therefore the various energies (kinetic, potential, total) are split between the masses $m_1$ and $m_2$ in the ratio $m_2 / m_1$.
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item The shape of an orbit in the central force problem is determined by the sign of $h$. Prove from this that in the two-body problem the orbit of each mass, relative to the center of mass, is the same kind of conic for each, although the eccentricities may differ.
+    \item[*] Starting with Eq. (47) for the relative motion of two particles, study the behavior of $r$ at an instant of collision. Notice that $(r\dot{r})^2 + c^2 = 2(\mu r + h r^2)$ applies with $c=0, \mu = G(m_1 + m_2)$ so that $r\dot{r}^2 = 2(\mu + h r)$. Since $r \to 0$ at a collision we have $r\dot{r}^2 \to 2\mu$ when $t \to t_1$, the time of collision. This is independent of the sign of $h$. Conclude that $|\dot{r}|r^{1/2} \to \sqrt{2\mu}$ and hence that $r|t - t_1|^{-2/3} \to (9/2 \, \mu)^{1/3}$ as $t \to t_1$.
+\end{enumerate}
+
+\section{The Solar System}
+
+The real solar system is very complicated. Mainly for the purpose of illustrating the preceding theory, we describe a simplified solar system. It consists of ten particles, one of which, the sun, carries most of the total mass. The other nine are planets. Since most of the mass is in the sun, it will be supposed that each of the planets moves independently of the others and is acted on only by the sun. The result is that we have nine independent two-body systems each consisting of the sun and one planet.
+
+Motion will be discussed relative to the sun, in accordance with the first part of Sec. 14. Then each planet is governed by Eq. (47), with $\mu = G(m_s + m_p)$, $m_s$ being the mass of the sun and $m_p$ that of the planet. Consistent with this, each planet moves in an ellipse with the sun at one focus. Let $n_p$ and $a_p$ denote the mean motion and the semi-major axis, respectively. Then, according to Kepler's third law (33), $n_p^2 a_p^3 = G(m_s + m_p)$. It follows that for two distinct planets $p$ and $q$ we have the law
+\begin{equation}
+\frac{n_p^2 a_p^3}{n_q^2 a_q^3} = \frac{1 + m_p / m_s}{1 + m_q / m_s}.
+\end{equation}
+Since $m_s$ is very large compared to $m_p$ and $m_q$, the ratio on the right-hand side is very close to 1. Therefore, $n_p^2 a_p^3$ is almost (but not quite) the same for each of the planets. This is the original form of Kepler's third law.
+
+To describe the actual orbits of the planet, it is customary to list the elements relative to the following coordinate system. The origin is taken as the sun, the plane of the earth's orbit is the $XY$-plane. This orbit is known as the \textit{ecliptic}, the $XY$-plane as the \textit{plane of the ecliptic}. The $X$-axis is directed towards a point among the stars known as the vernal equinox. All that matters for our purpose is that it is to be regarded as fixed. Each orbit is then defined by its elements $i, \Omega$, which give the plane of motion; $a, e, \varpi$, which describe the conic in that plane; and position on the orbit can be found from $\tau$, the date of perihelion passage.
+
+\section{Disturbed Motion}
+
+We return to the problem of central attraction according to the inverse square law. The governing differential equation is $\dot{\mathbf{v}} = -\mu r^{-3} \mathbf{r}$. Suppose that in addition to the central force, the moving particle is subjected to an additional force $\mathbf{F}$. This may be due to the attraction of some other body, to air resistance, or any other cause. The equation becomes
+\begin{equation}
+\dot{\mathbf{v}} = \ddot{\mathbf{r}} = -\mu r^{-3} \mathbf{r} + \mathbf{F}.
+\end{equation}
+We shall call the motion subject to the extra force \textit{disturbed}, and the motion with $\mathbf{F} = \mathbf{0}$ \textit{undisturbed}.
+
+Suppose that the particle is moving subject to the disturbing force which at some instant $t$ is suddenly wiped out. Let $\mathbf{r}(t), \mathbf{v}(t)$ represent the position and velocity at that instant. From then on the particle will move according to the theory described earlier in the chapter. In particular, we can define the vectors $\mathbf{c}, \mathbf{e}$ and the time of pericenter passage $\tau$ just as before, regarding $\mathbf{r}(t)$ and $\mathbf{v}(t)$ as the initial data. But $\mathbf{c}$ and $\mathbf{e}$ are dependent on the instant at which $\mathbf{F}$ is wiped out. They are, therefore, functions of $t$.
+
+At each instant $t$ during the disturbed motion we can look at the particle in two ways: it is moving on its real orbit, or it is about to move on its undisturbed orbit, called the \textit{osculating orbit}. With this as the clue, we are going to study the real orbit by finding how the undisturbed orbit changes with time. In other words, we shall see how $\mathbf{c}, \mathbf{e}$ and $\tau$ change with time. Since at each instant of time these quantities determine the elements of the undisturbed orbit, this will enable us to find how the elements of the undisturbed orbit change with time.
+
+We shall start with the definition $\mathbf{c} = \mathbf{r} \times \mathbf{v}$, where $\mathbf{r}$ and $\mathbf{v}$ are the position and velocity on the disturbed orbit, so that $\mathbf{c}$ depends on $t$. Then $\dot{\mathbf{c}} = \mathbf{r} \times \dot{\mathbf{v}}$, or by (54),
+\begin{equation}
+\dot{\mathbf{c}} = \mathbf{r} \times (-\mu r^{-3} \mathbf{r} + \mathbf{F}) = \mathbf{r} \times \mathbf{F},
+\end{equation}
+since $\mathbf{r} \times \mathbf{r} = \mathbf{0}$.
+
+We define the vector $\mathbf{e}$ by the equation
+\begin{equation}
+\mu\left(\frac{\mathbf{r}}{r} + \mathbf{e}\right) = \mathbf{v} \times \mathbf{c}.
+\end{equation}
+Since $\mathbf{e}$ is a function of time we can conclude that
+\[
+\mu\left(\frac{d}{dt}\frac{\mathbf{r}}{r} + \dot{\mathbf{e}}\right) = \dot{\mathbf{v}} \times \mathbf{c} + \mathbf{v} \times \dot{\mathbf{c}}.
+\]
+Now replace $\dot{\mathbf{v}}$ according to (54), $\dot{\mathbf{c}}$ according to (55) and $(d/dt)(\mathbf{r}/r)$ according to (5). Then
+\begin{equation}
+\mu \dot{\mathbf{e}} = \mathbf{F} \times \mathbf{c} + \mathbf{v} \times (\mathbf{r} \times \mathbf{F}).
+\end{equation}
+
+Let $t$ be an instant of time at which $\mathbf{c} \neq \mathbf{0}$ and $\mathbf{e} \neq \mathbf{0}$ and let $f$ be the angle from $\mathbf{e}$ to $\mathbf{r}$. Then $f$ is the true anomaly of the particle regarded as being on its undisturbed orbit at that instant.
+
+We introduce a coordinate system at the instant $t$. Its origin is $O$ and the axes are $\mathbf{c}, \mathbf{r}$ and $\boldsymbol{\alpha}$ where $\boldsymbol{\alpha}$ is defined by $\boldsymbol{\alpha} = \mathbf{c} \times \mathbf{r}$. Clearly
+\begin{equation}
+\boldsymbol{\alpha} = \mathbf{c} \times \mathbf{r}, \quad r^2 \mathbf{c} = \mathbf{r} \times \boldsymbol{\alpha}, \quad c^2 \mathbf{r} = \boldsymbol{\alpha} \times \mathbf{c}.
+\end{equation}
+The vector $\mathbf{v}$ lies in the plane perpendicular to $\mathbf{c}$, so that
+\begin{equation}
+\mathbf{v} = A \mathbf{r} + B \boldsymbol{\alpha}.
+\end{equation}
+
+We proceed to compute $A$ and $B$. We have $\mathbf{c} = \mathbf{r} \times \mathbf{v} = \mathbf{r} \times (A \mathbf{r} + B \boldsymbol{\alpha}) = A(\mathbf{r} \times \mathbf{r}) + B(\mathbf{r} \times \boldsymbol{\alpha})$ so that, by (58), $\mathbf{c} = B r^2 \mathbf{c}$ or $B = 1/r^2$. Also by (59), $\mathbf{r} \cdot \mathbf{v} = A \mathbf{r} \cdot \mathbf{r} = A r^2$, since $\boldsymbol{\alpha} \cdot \mathbf{r} = 0$. To finish the calculation of $A$ we note that $\mathbf{e} \cdot \boldsymbol{\alpha} = e \alpha \cos(f + 90^\circ)$. Also $\alpha = c r$. Therefore $\mathbf{e} \cdot \boldsymbol{\alpha} = -e c r \sin f$. Since $\mathbf{e} \cdot \mathbf{r} = e r \cos f$, it follows on taking the dot product of both sides of (59) with $\mathbf{e}$ that $\mathbf{e} \cdot \mathbf{v} = A e r \cos f - B e c r \sin f$. But according to (56), $\mathbf{r} \cdot \mathbf{v} + r(\mathbf{e} \cdot \mathbf{v}) = 0$. Therefore,
+\[
+A r^2 = \mathbf{r} \cdot \mathbf{v} = -r(\mathbf{e} \cdot \mathbf{v}) = -A e r^2 \cos f + B e c r^2 \sin f.
+\]
+But $B r^2 = 1$. It follows that $A r^2 (1 + e \cos f) = e c \sin f$. Since, at the instant $t$, $r = (c^2/\mu)(1 + e \cos f)^{-1}$, we get $A = \mu e r^{-1} c^{-1} \sin f$.
+
+Substitute from (59) into (57) to get rid of $\mathbf{v}$. Using the fact that $B r^2 = 1$ and expanding the triple products, we find that
+\begin{equation}
+\mu \dot{\mathbf{e}} = \mathbf{F} \times \mathbf{c} - A r^2 \mathbf{F} + [A(\mathbf{F} \cdot \mathbf{r}) + r^{-2}(\mathbf{F} \cdot \boldsymbol{\alpha})]\mathbf{r}.
+\end{equation}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item[*] Write $\mathbf{F}$ in terms of its components $F_c, F_r, F_\alpha$ in the direction of the coordinate axes, that is, $\mathbf{F} = F_c c^{-1} \mathbf{c} + F_r r^{-1} \mathbf{r} + F_\alpha \alpha^{-1} \boldsymbol{\alpha}$. Show that the basic equations (55) and (60) become, respectively,
+    \begin{equation}
+    \dot{\mathbf{c}} = r c^{-1} F_\alpha \mathbf{c} - c^{-1} F_c \boldsymbol{\alpha}
+    \end{equation}
+    and
+    \begin{equation}
+    \mu \dot{\mathbf{e}} = 2c r^{-1} F_\alpha \mathbf{r} - (r^{-1} F_r + A r c^{-1} F_\alpha)\boldsymbol{\alpha} - A r^2 c^{-1} F_c \mathbf{c},
+    \end{equation}
+    where $A = \mu e r^{-1} c^{-1} \sin f$.
+\end{enumerate}
+
+Dot multiply both sides of (61) by $\mathbf{c}$ to obtain
+\begin{equation}
+\dot{c} = r F_\alpha.
+\end{equation}
+
+\section{Disturbed Motion: Variation of the Elements}
+
+Now let $X, Y, Z$ be a coordinate system. We wish to determine how the disturbed motion looks in this coordinate system. At each instant of time we shall regard the particle as being on its undisturbed orbit with the associated constants $i, \Omega, \omega, e, c, \tau$ and ask how these vary with the time as the particle moves through its successive undisturbed orbits.
+
+We already know from (63) that $\dot{c} = r F_\alpha$. Let $\mathbf{i}, \mathbf{j}, \mathbf{k}$ denote unit vectors in the $X, Y, Z$ directions and let the line of nodes be directed along $\mathbf{n}$, where $\mathbf{n} = \mathbf{k} \times \mathbf{c}$. Clearly, $n = k c \sin i = c \sin i$. Also, because $\boldsymbol{\alpha} = \mathbf{c} \times \mathbf{r}$ we know that $\mathbf{k} \cdot \boldsymbol{\alpha} = \mathbf{k} \cdot (\mathbf{c} \times \mathbf{r}) = \mathbf{k} \times \mathbf{c} \cdot \mathbf{r} = \mathbf{n} \cdot \mathbf{r} = n r \cos(\omega + f) = c r \sin i \cos(\omega + f)$.
+
+We start again with $\mathbf{c} \cdot \mathbf{k} = c k \cos i = c \cos i$ so that, according to (63),
+\[
+\dot{\mathbf{c}} \cdot \mathbf{k} = r F_\alpha \cos i - c \sin i \frac{di}{dt}.
+\]
+From (61) and our computation of $\mathbf{k} \cdot \boldsymbol{\alpha}$, we get
+\[
+\dot{\mathbf{c}} \cdot \mathbf{k} = r c^{-1} F_\alpha c \cos i - c^{-1} F_c c r \sin i \cos(\omega + f).
+\]
+From the last two equations it follows that
+\begin{equation}
+\frac{di}{dt} = r c^{-1} F_c \cos(\omega + f).
+\end{equation}
+
+We turn to the computation of $\dot{e}$. According to the geometric relations, we know that $\boldsymbol{\alpha} \cdot \mathbf{e} = \alpha e \cos(f + 90^\circ) = -r c e \sin f$. Now dot multiply both sides of (62) by $\mathbf{e}$ to obtain
+\[
+\mu e \dot{e} = 2c r^{-1} F_\alpha \left(\frac{c^2}{\mu} - r\right) - (r^{-1} F_r + A r c^{-1} F_\alpha)(-r c e \sin f),
+\]
+or
+\begin{equation}
+\mu c^{-1} \dot{e} = F_r \sin f + F_\alpha (e + 2\cos f + e \cos^2 f)(1 + e \cos f)^{-1}.
+\end{equation}
+
+Also, $\mathbf{c} \cdot \mathbf{j} = -c \sin i \cos \Omega$. Differentiating and comparing with components from (61) yields
+\[
+c \dot{\Omega} \sin i = r F_c \sin(\omega + f).
+\]
+
+The computation of $\dot{\omega}$ starts with the observation that $\mathbf{n} \times \mathbf{e} = (\mathbf{k} \times \mathbf{c}) \times \mathbf{e} = (\mathbf{k} \cdot \mathbf{e})\mathbf{c}$ so that $n e \sin \omega = (\mathbf{k} \cdot \mathbf{e})c$, or $\mathbf{k} \cdot \mathbf{e} = e \sin i \sin \omega$. Differentiating this relation leads to the formula for $\dot{\omega}$ listed below.
+
+In summary, we have found these formulas:
+\begin{align}
+\dot{c} &= r F_\alpha, \nonumber \\
+\mu c^{-1} \dot{e} &= F_r \sin f + F_\alpha (e + 2\cos f + e \cos^2 f)(1 + e \cos f)^{-1}, \nonumber \\
+\frac{di}{dt} &= r c^{-1} F_c \cos(\omega + f), \nonumber \\
+c \dot{\Omega} \sin i &= r F_c \sin(\omega + f), \nonumber \\
+\dot{\omega} &= -c \mu^{-1} e^{-1} (\cos f) F_r - r c^{-1} \cot i \sin(\omega + f) F_c \nonumber \\
+&\quad + (\mu e c)^{-1} (c^2 + r \mu) (\sin f) F_\alpha.
+\end{align}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Prove $\boldsymbol{\alpha} \cdot \mathbf{j} = r c[-\sin(\omega + f)\sin \Omega + \cos(\omega + f)\cos \Omega \cos i]$.
+    \item Give a detailed proof of $\mathbf{k} \cdot \mathbf{r} = r \sin i \sin(\omega + f)$.
+    \item Verify the formula for $\dot{\omega}$.
+\end{enumerate}
+
+\section{Disturbed Motion: Geometric Effects}
+
+To complete the calculation summarized by (66) we now suppose that the undisturbed motion is elliptical. In that case, $0 < e < 1$ and $c^2 = \mu a (1 - e^2)$. Since $\dot{c}$ and $\dot{e}$ have already been found, it is easy to calculate $\dot{a}$ from this last equation. The result is
+\begin{equation}
+\dot{a} = 2 a^2 e c^{-1} (\sin f) F_r + 2 a^2 c \mu^{-1} r^{-1} F_\alpha.
+\end{equation}
+Since $n = \mu^{1/2} a^{-3/2}$, we know that $\dot{n} = -\frac{3}{2} n a^{-1} \dot{a}$.
+
+Finally, we determine $\dot{\tau}$. At the instant $t$, let $a, n, e$ be the customary quantities associated with location on an elliptic orbit. Then $r = a(1 - e \cos u)$ and $n(t - \tau) = u - e \sin u$. Differentiation and elimination of $\dot{u}$ yields
+\begin{equation}
+\dot{\tau} \mu e \sin f = a^{-1}\left[r c - \frac{3}{2}\mu e(t - \tau)\sin f\right]\dot{a} - a c (\cos f)\dot{e}.
+\end{equation}
+
+It is important to observe which of the elements is affected by which of the components $F_r, F_c, F_\alpha$.
+\begin{align*}
+F_r &\text{ affects } \dot{e}, \dot{\omega}, \dot{a}, \dot{\tau}, \\
+F_c &\text{ affects } \frac{di}{dt}, \dot{\Omega}, \dot{\omega}, \\
+F_\alpha &\text{ affects } \dot{c}, \dot{e}, \dot{\omega}, \dot{a}, \dot{\tau}.
+\end{align*}
+
+The major applications of the formulas (66) and (68) will come in later study of perturbation theory. Here we shall be content to illustrate their use with a simple example. Suppose a mass moving in an elliptic orbit, $0 < e < 1$, encounters a region of resistance, due, say, to atmosphere. The force will sometimes be of the form $\mathbf{F} = -q \mathbf{v}$ where $q$ is positive, although not necessarily a constant. What is the effect on the elements of the orbit?
+
+To solve the problem, observe that, according to (59), $\mathbf{F} = -q A \mathbf{r} - q B \boldsymbol{\alpha}$. Therefore, $F_r = -q A r$, $F_\alpha = -q B \alpha = -q B r c$. Using the computed values of $A$ and $B$, we find that $F_r = -q \mu e c^{-1} \sin f$, $F_\alpha = -q r^{-1} c$. Clearly, $F_c = 0$.
+
+Substituting into (66) and (67), we get for the geometric elements of the orbit
+\begin{align*}
+\mu \dot{e} &= -2 q \mu (e + \cos f), \\
+\frac{di}{dt} &= 0, \quad \dot{\Omega} \sin i = 0, \\
+\dot{\omega} &= -2 q e^{-1} \sin f, \\
+\dot{a} &= -2 q a^2 c^{-2} (1 + 2e \cos f + e^2).
+\end{align*}
+
+The following conclusions are immediate:
+\begin{itemize}
+    \item The eccentricity $e$ decreases if $e + \cos f > 0$ and increases if $e + \cos f < 0$.
+    \item The inclination $i$ is unchanged.
+    \item The longitude of nodes $\Omega$ is unchanged, provided $i \neq 0$.
+    \item The longitude of pericenter $\omega$ decreases in the upper half of the ellipse ($f > 0$) and increases in the lower half ($f < 0$).
+    \item The semi-major axis $a$ always decreases.
+\end{itemize}
+
+\subsubsection*{Exercises}
+\begin{enumerate}[label=\arabic*.]
+    \item Verify that the formulas (66) and (67) are dimensionally correct. Use $L$ for $r$ and $a$, $L^3 T^{-2}$ for $\mu$, $L^2 T^{-1}$ for $c$, $L T^{-2}$ for components of force, while $e$ and angles are dimensionless.
+    \item Find analogous formulas for the variation of the elements when the force $\mathbf{F}$ is decomposed in the directions $\mathbf{c}, \mathbf{v}, \mathbf{c} \times \mathbf{v}$.
+\end{enumerate}
+
+\end{document}

@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1790902525.89864 "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" "lista2medida.pdf" "lista2medida" 1790902526.43994 0
-  "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" 1790902525 3876 b25f83a5076d08b433dbee8adf0678d9 ""
+["pdflatex"] 1793223780.96327 "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" "lista2medida.pdf" "lista2medida" 1793223782.11052 0
+  "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" 1792624081 5183 6ebe7b30234a35e56ccf3a6dca5ccf7f ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1789757847 1004 54797486969f23fa377b128694d548df ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1789757847 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1789757847 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -64,8 +64,8 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1789758656 157473 022090b431ae8bdbed92b9b761ce26ee ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1789758777 2987284 732b212410a9576354900d9377488df0 ""
   "c:/texlive/2026/texmf.cnf" 1789758650 713 e69b156964470283e0530f5060668171 ""
-  "lista2medida.aux" 1790902526 172 2ce13b63dc059272851721c05b07580c "pdflatex"
-  "lista2medida.tex" 1790902525 3876 b25f83a5076d08b433dbee8adf0678d9 ""
+  "lista2medida.aux" 1793223781 172 2ce13b63dc059272851721c05b07580c "pdflatex"
+  "lista2medida.tex" 1792624081 5183 6ebe7b30234a35e56ccf3a6dca5ccf7f ""
   (generated)
   "lista2medida.aux"
   "lista2medida.log"

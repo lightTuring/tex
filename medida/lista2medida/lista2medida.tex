@@ -10,16 +10,6 @@
 % --- Math & Symbols ---
 \usepackage{amsmath, amssymb, amsthm}
 %\usepackage{lmodern}
-
-% --- Built-in Header/Footer Control (No fancyhdr needed) ---
-% Uses standard LaTeX page styles or lightweight native commands
-\pagestyle{myheadings}
-\markright{\scriptsize Pedro Barros \quad|\quad Medida e Integração \quad|\quad Sigma-álgebra e Medidas}
-
-% --- Custom Math Environments ---
-\newenvironment{solution}[1]{\par\vspace{1.2em}\noindent\textbf{Questão #1.}}{\par\vspace{0.5em}}
-
-% --- Optional Math Shortcuts ---
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -27,6 +17,17 @@
 \newcommand{\A}{\mathcal{A}}
 \newcommand{\B}{\mathcal{B}}
 \newcommand{\vp}{\varphi}
+\newcommand{\myname}{Pedro Barros}
+% --- Built-in Header/Footer Control (No fancyhdr needed) ---
+% Uses standard LaTeX page styles or lightweight native commands
+\pagestyle{myheadings}
+\markright{\scriptsize \myname \quad|\quad Medida e Integração \quad|\quad Sigma-álgebra e Medidas}
+
+% --- Custom Math Environments ---
+\newenvironment{solution}[1]{\par\vspace{1.2em}\noindent\textbf{Questão #1.}}{\par\vspace{0.5em}}
+
+% --- Optional Math Shortcuts ---
+
 
 \begin{document}
 
@@ -35,7 +36,7 @@
 \begin{center}
     {\Large \textbf{Introdução à Medida e Integração}} \\[0.4em]
     {\large Sigma-álgebra e Medidas} \\[0.4em]
-    \textbf{Nome:} Pedro Barros \quad | \quad \textbf{Data:} \today
+    \textbf{Nome:} \myname \quad | \quad \textbf{Data:} \today
 \end{center}
 
 \hrule
@@ -100,7 +101,26 @@
 \end{solution}
 
 \begin{solution}{3}
+    (a) Provemos que $\mu(e) = \sum_{n\in E}^{} a_n$ é uma medida em $(\N, \mathcal{P}(\N))$:
 
+    \textbf{Axioma 1: } Para todo $E\subseteq \N$, temos $a_n \geq 0$ para todo $n$, logo $\mu(E) = \sum_{n\in E} a_n \geq 0$.
+
+    \textbf{Axioma 2: } Por convenção, $\mu(\varnothing) = 0$.
+
+    \textbf{Axioma 3: } Se $(E_n)\subseteq\mathcal{P}(\N)$ é uma família de conjuntos dois a dois disjuntos, então
+    \[
+        \mu\biggl(\bigcup_{n=1}^{\infty}E_n\biggr) = \sum_{n=1}^{\infty}\mu(E_n).
+    \]
+    Portanto, $\mu$ é uma medida em $(\N, \mathcal{P}(\N))$.
 \end{solution}
+
+\begin{solution}{4}
+    De fato, o conjunto finito $\mathcal{A} = \{\varnothing,\ X\} $ é uma \salg. Se $\A $ é um conjunto infinito, então existe uma função $f: \N \to X$ injetiva. Provemos que essa função não é sobrejetiva.
+
+    Como f é injetiva, a imagem $f(\N)$ é enumerável e é dada por :
+    \[f(\N) = \{f(1),f(2), \dots\}\]
+    A união enumerável $F = \bigcup  f(\N) $ pertence à \salg, mas não pertence a $f(\N)$. De fato, como a função é injetiva, $f(i) \neq f(j)$ se $x\neq y$. Se $f(i) \in f(\N)$ então há outro conjunto na imagem diferente de $f(i)$, e $f(i) \neq \bigcup f(\N)\quad \forall i \in \N$, ou seja, $\bigcup  f(\N) \notin  f(\N) $.
+
+\end {solution}
 
 \end{document}
