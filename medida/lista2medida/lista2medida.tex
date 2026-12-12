@@ -123,4 +123,30 @@
 
 \end {solution}
 
+\begin{solution}{5}
+    Dada a sequência $(E_n) \subseteq \A$, temos a identidade:
+    \[ \limsup E_n \subset \bigcup^\infty_{n = m} E_n\]
+    Para todo $m \in \N$. Como é subconjunto, vale a desigualdade:
+    \[\mu\left(\limsup E_n\right) \leq \mu \left(\bigcup^\infty_{n = 1} E_n\right)\]
+    Pela subaditividade, também vale a desigualdade:
+    \[\mu\left(\limsup E_n\right) \leq \sum_{n=m}^{\infty} \mu (E_n) \]
+    Como $\sum_{n=1}^{\infty} \mu (E_n) < +\infty$, então $\lim_{m\to\infty} \sum_{n=m}^{\infty} \mu (E_n) =0$. Logo:
+    \[\mu(\limsup E_n) \leq 0\]
+    Como $\mu$ é não-negativo, vale a igualdade $\mu(\limsup (E_n)) =0$
+
+\end{solution}
+
+\begin{solution}{6}
+    (a) Dada uma sigma algebra $\mathcal{A}$ e uma sequência crescente de conjuntos $(E_n) \subset \mathcal{A}$ temos que
+    $\bigcup^\infty E_n \in \A$, pela $\sigma\text{-aditividade}$. A prova para sequências decrescentes é análoga.
+
+    (b) Seja $\A = \bigcap C$, onde $C = \{S \in \mathcal{P}(X) \mid S \text{ é \salg}  \text{e } \mathcal{C} \subset S \}$. Provaremos que $\A$ é uma classe monótona.
+
+    De fato, seja $(E_n) \subset \A$ uma sequência crescente. Se $\mathcal{B} \in C$ é um elemento genérico de $C$, então $(E_n) \subset \mathcal{B}$. Logo, por $\mathcal{B}$ ser uma classe monótona, temos:
+    \[ \bigcup E_n \in \mathcal{B} \quad \forall \mathcal{B} \in C\]
+    Como a união está em todo elemento de C, está também na interseção:
+    \[\bigcup E_n \in \bigcap C = \A\]
+    A prova para as sequências decrescentes é análoga. Concluímos que $\A$ é uma classe monótona.
+\end{solution}
+
 \end{document}

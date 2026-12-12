@@ -1,11 +1,13 @@
 # Fdb version 4
-["pdflatex"] 1793223780.96327 "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" "lista2medida.pdf" "lista2medida" 1793223782.11052 0
-  "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" 1792624081 5183 6ebe7b30234a35e56ccf3a6dca5ccf7f ""
+["pdflatex"] 1793671464.08521 "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" "lista2medida.pdf" "lista2medida" 1793671466.60395 0
+  "c:/Users/Jackeline/Desktop/tex/medida/lista2medida/lista2medida.tex" 1793671459 6822 4c41f126ad00b5442a29017e3d8cb80c ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1789757847 1004 54797486969f23fa377b128694d548df ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1789757847 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1789757847 916 f87d7c45f9c908e672703b83b72241a3 ""
+  "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1789757847 924 9904cf1d39e9767e7a3622f2a125a565 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm" 1789757847 928 2dc8d444221b7a635bb58038579b861a ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1789757847 908 2921f8a10601f252058503cc6570e581 ""
+  "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1789757847 940 75ac932a52f80982a9f8ea75d03a34cf ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1789757847 940 228d6584342e91276bf566bcf9716b83 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1789757948 1324 c910af8c371558dc20f2d7822f66fe64 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmex10.tfm" 1789757948 992 662f679a0b3d2d53c1b94050fdaa3f50 ""
@@ -64,8 +66,8 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1789758656 157473 022090b431ae8bdbed92b9b761ce26ee ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1789758777 2987284 732b212410a9576354900d9377488df0 ""
   "c:/texlive/2026/texmf.cnf" 1789758650 713 e69b156964470283e0530f5060668171 ""
-  "lista2medida.aux" 1793223781 172 2ce13b63dc059272851721c05b07580c "pdflatex"
-  "lista2medida.tex" 1792624081 5183 6ebe7b30234a35e56ccf3a6dca5ccf7f ""
+  "lista2medida.aux" 1793671466 172 66fe25796e6f1cb131881c984482c308 "pdflatex"
+  "lista2medida.tex" 1793671459 6822 4c41f126ad00b5442a29017e3d8cb80c ""
   (generated)
   "lista2medida.aux"
   "lista2medida.log"

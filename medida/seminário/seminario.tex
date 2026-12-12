@@ -1,0 +1,53 @@
+\documentclass[a4paper, 12pt]{article}
+\usepackage[margin=1in, headheight=15pt]{geometry}
+
+% --- Micro-Typography Adjustments ---
+\usepackage{microtype} % Handles character protrusion and font expansion automatically
+\usepackage[brazilian]{babel}
+
+% --- Math & Symbols ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\salg}{$\sigma$-álgebra }
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\vp}{\varphi}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Medidas Complexas e Decomposição polar}
+\author{Pedro Barros da Silva}
+\date{}
+
+\begin{document}
+    \maketitle
+
+    \section{Medidas Complexas}
+    Denotamos $\mathcal{A}$ uma \salg no conjunto $X$. Uma medida complexa é uma função complexa $\nu: \A \to \mathbb{C}$ com as propriedades:
+    \begin{enumerate}[label = \text{P\arabic*.}]
+        \item $\nu (\emptyset) = 0$
+        \item Se $(E_i) \subseteq \A$ é uma sequência de conjuntos disjuntos em $\A$, então \[\nu\left(\bigcup E_i\right) = \sum_{i=1}^{\infty} \nu(E_i)\] 
+    \end{enumerate}
+    \textit{Nota 1}: O axioma da não-negatividade, presente na definição de medida real, é descartado, pois o conjunto dos complexos não possui uma ordem natural.
+
+    Como a função medida tem como contra-domínio o conjunto complexo, a soma infinita na Propriedade 2 precisa necessariamente ser convergente. 
+
+    É facil ver que, se denotarmos $\nu = \nu_r +i\nu_i$, então $\nu_r$ e $\nu_i$ são medidas com sinal se e somente se $\nu$ é uma medida complexa.
+    
+    \section{Exemplos}
+    As seguintes funções são exemplos de medidas complexas:
+    \begin{enumerate}[label=\textbf{Exemplo \arabic*.}, align=left, wide=0pt, widest=Exemplo 99.]
+        \item Se $\nu$ é definida como
+        \[\nu(E) = \int_E f d\nu\]
+        Então $\nu$ é uma medida complexa. De fato, pelo teorema do Bartle, $\int_E f d\nu$ é uma medida em $\R$, logo é uma medida em $\C \supset \R$.
+        \item 
+    \end{enumerate}
+
+    \section{Variação total}
+    Definimos a variação total de uma medida complexa $\nu$ (escrita $|\nu|$) como a medida positiva tal que, se $\mu$ é uma medida positiva, $d\nu = f d\mu$ implica $d|\nu| = |f| d\mu$. Para ver que essa medida é bem definida, observamos que $d\nu = f d\mu$ para alguma $f$ por Radon-Nykodym. Além disso, seja $d\nu = f_1 d\mu_1 = f_2 d\mu_2$. Somando $\mu_1$ e $\mu_2$, obtemos a medida positiva $\rho = \mu_1 + \mu_2$. Temos:
+    $f_1
+    
+\end{document}
